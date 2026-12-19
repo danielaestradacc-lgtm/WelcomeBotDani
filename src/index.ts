@@ -11,5 +11,5 @@ const app = new App({
 (async () => {
     await app.start(process.env.PORT || 3000);
 
-    app.logger.info('Botony is running!!!')
+    app.logger.info('Botony is running!!!');
 });
