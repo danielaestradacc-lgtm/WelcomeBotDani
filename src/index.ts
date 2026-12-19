@@ -9,7 +9,13 @@ const app = new App({
 });
 
 (async () => {
+    app.event('member_joined_channel', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`Hi dear <@${event.user}>! Ready for some threads and stitches? Hope you have lots of fun and new partches :)`);
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
-    app.logger.info('Botony is running!!!');
-});
+    app.logger.info('Botony is running');
+})();
