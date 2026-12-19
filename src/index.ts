@@ -15,9 +15,16 @@ const app = new App({
         }
     });
 
-    app.message('coffee', async ({ message, say}) => {
-        await say('This is for you <@${message.user}>. ☕Un cafecito, riquito, riguito🌟. 😁Una sonrisita, bonita, bonita🌟.')
-    })
+    app.message('coffee', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+        await say(`This is for you <@${message.user}>. ☕Un cafecito, riquito, riguito🌟. 😁Una sonrisita, bonita, bonita🌟.`);
+        }
+    });
 
     await app.start(process.env.PORT || 3000);
 
