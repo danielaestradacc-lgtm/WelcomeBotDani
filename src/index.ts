@@ -15,6 +15,10 @@ const app = new App({
         }
     });
 
+    app.message('coffee', async ({ message, say}) => {
+        await say('This is for you <@${message.user}>. ☕Un cafecito, riquito, riguito🌟. 😁Una sonrisita, bonita, bonita🌟.')
+    })
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Botony is running');
