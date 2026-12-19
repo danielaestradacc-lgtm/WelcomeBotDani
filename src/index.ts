@@ -37,6 +37,11 @@ const app = new App({
         }
     });
 
+    app.command('/sparkles', async ({ command, ack, say}) => {
+        await ack();
+        await say(`✨🌟💫🌠🌌🌈✨🌟💫🌠🌌🌈✨🌟💫🌠🌌🌈✨🌟💫🌠🌌🌈✨🌟💫🌠🌌🌈✨`);
+    })
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Botony is running');
