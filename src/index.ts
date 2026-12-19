@@ -26,6 +26,17 @@ const app = new App({
         }
     });
 
+    app.message('porque yo soy el 6 de tu 7', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+        await say(`y yo soy el 7 de tu 6 😝👽🫰`);
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Botony is running');
